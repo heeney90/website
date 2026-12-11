@@ -306,8 +306,8 @@ p { margin: 0 0 1em; }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes ken-burns {
-  0% { transform: scale(1.05); }
-  to { transform: scale(1.12); }
+  0% { transform: scale(1.04); }
+  to { transform: scale(1.01); }
 }
 /* forwards only: avoid opacity:0 before the animation starts (slow devices / late paint) */
 .reveal { animation: 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards rise-in; }
@@ -339,17 +339,21 @@ p { margin: 0 0 1em; }
   position: absolute;
   inset: 0;
 }
+.hero-media {
+  background: #000;
+}
 .hero-media img {
   object-fit: cover;
-  object-position: center top;
+  /* Keep the face in frame — center-top was cropping to forehead/hair */
+  object-position: 68% 22%;
   width: 100%;
   height: 100%;
   animation: 18s ease-out forwards ken-burns;
 }
 .hero-veil {
   background:
-    linear-gradient(#031e3a59 0%, #031e3a8c 40%, #031e3aeb 100%),
-    linear-gradient(90deg, #0745848c, #0000 60%);
+    linear-gradient(#031e3a66 0%, #031e3a99 42%, #031e3af2 100%),
+    linear-gradient(90deg, #031e3ad9 0%, #07458473 42%, #0000 72%);
 }
 .hero-copy {
   z-index: 1;
@@ -906,5 +910,8 @@ p { margin: 0 0 1em; }
   .footer-grid,
   .quotes {
     grid-template-columns: 1fr;
+  }
+  .hero-media img {
+    object-position: center 16%;
   }
 }
