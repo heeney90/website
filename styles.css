@@ -85,21 +85,29 @@ p { margin: 0 0 1em; }
 }
 .skip-link:focus { top: 1rem; }
 
+/* Sticky chrome: license bar + main nav float together */
+.site-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
 /* Compliance */
 .compliance-bar {
   background: var(--mpfg-blue-deep);
   color: #ffffffe0;
   font-family: var(--font-display);
   letter-spacing: 0.02em;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 .compliance-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem 1.25rem;
-  padding: 0.45rem 0;
+  gap: 0.55rem 1.25rem;
+  padding: 0.7rem 0;
 }
 .compliance-bar p { margin: 0; }
 .compliance-bar a {
@@ -111,8 +119,7 @@ p { margin: 0 0 1em; }
 
 /* Header */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
